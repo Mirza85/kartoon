@@ -37,8 +37,10 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Edge-TTS and verify FFmpeg
+      - name: Install FFmpeg and Edge-TTS
         run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
           pip install --no-cache-dir edge-tts
           ffmpeg -version | head -n 1
 
