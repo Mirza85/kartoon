@@ -31,7 +31,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
-          cache: "npm"
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -53,7 +52,7 @@ jobs:
           INPUT_FILE: ${{ github.event.inputs.story_file }}
         run: |
           if [ -n "$INPUT_JSON" ]; then
-            echo "$INPUT_JSON" > stories/workflow-input.json
+            printf '%s\n' "$INPUT_JSON" > stories/workflow-input.json
             echo "story_path=stories/workflow-input.json" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event_name }}" = "push" ]; then
             CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'stories/*.json' | head -n 1 || true)
@@ -66,7 +65,7 @@ jobs:
             echo "story_path=${INPUT_FILE:-stories/daun-kering-demo.json}" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Generate Indonesian TTS Audio & Word-Synced Timeline
+      - name: Generate TTS Audio & Word-Synced Timeline
         run: |
           python3 scripts/generate-tts.py --story "${{ steps.resolve_story.outputs.story_path }}"
 
@@ -76,7 +75,8 @@ jobs:
           npx remotion render src/index.ts KoToonsStory out/video.mp4 \
             --props=src/data/generated-timeline.json \
             --codec=h264 \
-            --crf=20
+            --crf=20 \
+            --concurrency=2
 
       - name: Upload Rendered MP4 Artifact
         uses: actions/upload-artifact@v4
