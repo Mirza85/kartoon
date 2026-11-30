@@ -1,0 +1,127 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "KoToons 2.5D Story Spec",
+  "type": "object",
+  "required": ["title", "voice", "scenes"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short video title for metadata and output naming"
+    },
+    "voice": {
+      "type": "string",
+      "default": "id-ID-ArdiNeural",
+      "description": "Edge-TTS voice name (e.g. id-ID-ArdiNeural, id-ID-GadisNeural)"
+    },
+    "rate": {
+      "type": "string",
+      "default": "+5%",
+      "description": "Default speech rate for Edge-TTS (e.g. +0%, +5%, +10%)"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["id", "narration", "backdrop", "camera", "characters"],
+        "properties": {
+          "id": { "type": "string" },
+          "narration": {
+            "type": "string",
+            "description": "Indonesian spoken narration for this scene (15-25 words recommended)"
+          },
+          "voiceOverride": {
+            "type": "object",
+            "properties": {
+              "voice": { "type": "string" },
+              "rate": { "type": "string" },
+              "pitch": { "type": "string" }
+            }
+          },
+          "backdrop": {
+            "type": "string",
+            "enum": [
+              "village_leaves",
+              "village_dry",
+              "village_fence",
+              "village_well",
+              "village_shed",
+              "village_sunset",
+              "cutaway"
+            ]
+          },
+          "camera": {
+            "type": "string",
+            "enum": [
+              "zoom_in",
+              "zoom_out",
+              "pan_left",
+              "pan_right",
+              "orbit_subtle",
+              "static"
+            ]
+          },
+          "particles": {
+            "type": "string",
+            "enum": ["none", "falling_leaves", "fire_smoke", "heat_shimmer", "dust"],
+            "default": "none"
+          },
+          "overlay": {
+            "type": "string",
+            "enum": ["none", "camera_viewfinder"],
+            "default": "none"
+          },
+          "characters": {
+            "type": "array",
+            "maxItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["id", "outfit", "mood", "position"],
+              "properties": {
+                "id": { "type": "string" },
+                "outfit": {
+                  "type": "string",
+                  "enum": ["sarung_peci", "city_shirt", "villager", "apron"]
+                },
+                "mood": {
+                  "type": "string",
+                  "enum": ["happy", "smug", "angry", "confused", "sad", "wise", "shocked"]
+                },
+                "prop": {
+                  "type": "string",
+                  "enum": ["none", "broom", "bucket", "leaf", "suitcase", "phone"],
+                  "default": "none"
+                },
+                "position": {
+                  "type": "string",
+                  "enum": ["left", "center", "right"]
+                },
+                "speaking": {
+                  "type": "boolean",
+                  "default": false
+                },
+                "scale": {
+                  "type": "number",
+                  "default": 1.0
+                }
+              }
+            }
+          },
+          "cutaway": {
+            "type": "object",
+            "description": "Required when backdrop is cutaway",
+            "required": ["leftLabel", "rightLabel", "leftStatus", "rightStatus", "caption"],
+            "properties": {
+              "leftLabel": { "type": "string" },
+              "rightLabel": { "type": "string" },
+              "leftStatus": { "type": "string" },
+              "rightStatus": { "type": "string" },
+              "caption": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

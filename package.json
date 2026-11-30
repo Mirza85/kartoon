@@ -1,0 +1,21 @@
+{
+  "name": "kotoons-25d-remotion-github",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated 60-second 2.5D cartoon storytelling video renderer using Remotion and Edge-TTS on GitHub Actions",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts KoToonsStory out/video.mp4 --props=src/data/generated-timeline.json --codec=h264 --crf=20",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.220",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.220"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "typescript": "5.6.3"
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "title": "Kampung yang Melarang Menyapu Daun Kering",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "scenes": [
+    {
+      "id": "scene_01_hook",
+      "narration": "Di kampung itu, menyapu halaman saat musim kemarau justru dilarang keras. Daun kering dibiarkan menumpuk tebal menutupi tanah.",
+      "backdrop": "village_leaves",
+      "camera": "zoom_in",
+      "particles": "falling_leaves",
+      "characters": [
+        {
+          "id": "warga",
+          "outfit": "villager",
+          "mood": "happy",
+          "prop": "broom",
+          "position": "left"
+        },
+        {
+          "id": "kakek",
+          "outfit": "sarung_peci",
+          "mood": "wise",
+          "prop": "leaf",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "id": "scene_02_quote",
+      "narration": "Aturan itu dijaga seorang kakek paling sepuh di sana. Katanya cuma satu: jangan telanjangi tanah saat langit sedang panas.",
+      "voiceOverride": {
+        "rate": "-4%",
+        "pitch": "-5Hz"
+      },
+      "backdrop": "village_leaves",
+      "camera": "orbit_subtle",
+      "particles": "falling_leaves",
+      "characters": [
+        {
+          "id": "kakek",
+          "outfit": "sarung_peci",
+          "mood": "wise",
+          "prop": "leaf",
+          "position": "center",
+          "speaking": true,
+          "scale": 1.12
+        }
+      ]
+    },
+    {
+      "id": "scene_03_newcomer",
+      "narration": "Awal kemarau, seorang pemuda pindah dari kota ke rumah warisan. Melihat halaman penuh daun kering, ia langsung mengambil sapu lidi.",
+      "backdrop": "village_leaves",
+      "camera": "pan_right",
+      "particles": "falling_leaves",
+      "overlay": "camera_viewfinder",
+      "characters": [
+        {
+          "id": "pemuda",
+          "outfit": "city_shirt",
+          "mood": "confused",
+          "prop": "suitcase",
+          "position": "center"
+        }
+      ]
+    },
+    {
+      "id": "scene_04_burn",
+      "narration": "Setiap pagi daun disapu bersih lalu dibakar sampai tanah halamannya gundul. Ia bangga halamannya paling rapi sekampung.",
+      "backdrop": "village_fence",
+      "camera": "zoom_in",
+      "particles": "fire_smoke",
+      "characters": [
+        {
+          "id": "pemuda",
+          "outfit": "city_shirt",
+          "mood": "smug",
+          "prop": "broom",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "id": "scene_05_warning",
+      "narration": "Kakek tua itu sempat menegur dari balik pagar, tapi pemuda tersebut mengira itu cuma pamali orang zaman dulu.",
+      "backdrop": "village_fence",
+      "camera": "pan_left",
+      "particles": "falling_leaves",
+      "characters": [
+        {
+          "id": "kakek",
+          "outfit": "sarung_peci",
+          "mood": "wise",
+          "prop": "none",
+          "position": "left",
+          "speaking": true
+        },
+        {
+          "id": "pemuda",
+          "outfit": "city_shirt",
+          "mood": "smug",
+          "prop": "broom",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "id": "scene_06_dry_well",
+      "narration": "Masuk bulan kedua, tanah di sekitar rumahnya mulai retak. Saat ember diturunkan ke sumur, airnya kering kerontang, padahal sumur si kakek masih penuh.",
+      "backdrop": "village_well",
+      "camera": "zoom_out",
+      "particles": "none",
+      "characters": [
+        {
+          "id": "pemuda",
+          "outfit": "city_shirt",
+          "mood": "shocked",
+          "prop": "bucket",
+          "position": "right"
+        }
+      ]
+    },
+    {
+      "id": "scene_07_cutaway",
+      "narration": "Tumpukan daun kering bekerja seperti selimut alami yang menahan terik matahari. Saat tanah dibiarkan gundul, panas menyedot kelembapan dan menguras air tanah.",
+      "backdrop": "cutaway",
+      "camera": "static",
+      "particles": "none",
+      "characters": [],
+      "cutaway": {
+        "leftLabel": "Tertutup Daun Kering",
+        "leftStatus": "Tanah lembap & sumur penuh",
+        "rightLabel": "Tanah Gundul",
+        "rightStatus": "Cepat menguap & sumur kering",
+        "caption": "Mulsa daun alami melindungi cadangan air tanah"
+      }
+    },
+    {
+      "id": "scene_08_resolution",
+      "narration": "Sore itu, pemuda tersebut menyimpan sapu lidinya ke gudang dan membiarkan daun kering kembali menutupi halamannya.",
+      "backdrop": "village_sunset",
+      "camera": "zoom_out",
+      "particles": "falling_leaves",
+      "characters": [
+        {
+          "id": "pemuda",
+          "outfit": "city_shirt",
+          "mood": "happy",
+          "prop": "none",
+          "position": "left"
+        },
+        {
+          "id": "kakek",
+          "outfit": "sarung_peci",
+          "mood": "happy",
+          "prop": "none",
+          "position": "right"
+        }
+      ]
+    }
+  ]
+}
