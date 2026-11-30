@@ -1,0 +1,88 @@
+name: Render KoToons 2.5D Video
+
+on:
+  workflow_dispatch:
+    inputs:
+      story_file:
+        description: "Path file JSON cerita di repo (contoh: stories/daun-kering-demo.json)"
+        required: false
+        default: "stories/daun-kering-demo.json"
+      story_json:
+        description: "Opsional: Tempel langsung isi story.json dari chat (menggantikan story_file)"
+        required: false
+        default: ""
+  push:
+    branches: ["main"]
+    paths:
+      - "stories/*.json"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Edge-TTS and verify FFmpeg
+        run: |
+          pip install --no-cache-dir edge-tts
+          ffmpeg -version | head -n 1
+
+      - name: Install Node dependencies
+        run: npm install
+
+      - name: Resolve target story JSON
+        id: resolve_story
+        env:
+          INPUT_JSON: ${{ github.event.inputs.story_json }}
+          INPUT_FILE: ${{ github.event.inputs.story_file }}
+        run: |
+          if [ -n "$INPUT_JSON" ]; then
+            echo "$INPUT_JSON" > stories/workflow-input.json
+            echo "story_path=stories/workflow-input.json" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "push" ]; then
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- 'stories/*.json' | head -n 1 || true)
+            if [ -n "$CHANGED" ] && [ -f "$CHANGED" ]; then
+              echo "story_path=$CHANGED" >> "$GITHUB_OUTPUT"
+            else
+              echo "story_path=stories/daun-kering-demo.json" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "story_path=${INPUT_FILE:-stories/daun-kering-demo.json}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate Indonesian TTS Audio & Word-Synced Timeline
+        run: |
+          python3 scripts/generate-tts.py --story "${{ steps.resolve_story.outputs.story_path }}"
+
+      - name: Render 9:16 Video with Remotion
+        run: |
+          mkdir -p out
+          npx remotion render src/index.ts KoToonsStory out/video.mp4 \
+            --props=src/data/generated-timeline.json \
+            --codec=h264 \
+            --crf=20
+
+      - name: Upload Rendered MP4 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kotoons-video-${{ github.run_number }}
+          path: |
+            out/video.mp4
+            src/data/generated-timeline.json
+          retention-days: 30
